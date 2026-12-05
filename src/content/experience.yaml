@@ -1,0 +1,69 @@
+# One entry per role. Order doesn't matter: the site sorts by `start`, newest first.
+# Text that differs by language has `en` and `es`. [Bracketed] text is a placeholder.
+# Spanish role titles are drafts pending review.
+
+- id: ciudad-maderas-senior
+  company: Ciudad Maderas
+  role:
+    en: Senior Programmer Analyst
+    es: Analista Programador Sénior
+  start: "2025"
+  end: "2026"
+  location: Querétaro, Qro
+  employment: full-time
+  summary:
+    en: "[One sentence on the team, the product and what you were hired to do.]"
+    es: "[Una frase sobre el equipo, el producto y para qué te contrataron.]"
+  wins:
+    en:
+      - "[What you owned or shipped, with a result.]"
+      - "[A second win: performance, accessibility, a launch.]"
+      - "[How you helped the team: reviews, mentoring, tooling.]"
+    es:
+      - "[Qué fue tuyo o qué lanzaste, con un resultado.]"
+      - "[Un segundo logro: rendimiento, accesibilidad, un lanzamiento.]"
+      - "[Cómo ayudaste al equipo: revisiones, mentoría, herramientas.]"
+  stack: ["[Tech]", "[Tech]", "[Tech]"]
+
+- id: ciudad-maderas-junior
+  company: Ciudad Maderas
+  role:
+    en: Junior Programmer Analyst
+    es: Analista Programador Júnior
+  start: "2024"
+  end: "2025"
+  location: Querétaro, Qro
+  employment: full-time
+  summary:
+    en: "[One sentence on the team, the product and what you were hired to do.]"
+    es: "[Una frase sobre el equipo, el producto y para qué te contrataron.]"
+  wins:
+    en:
+      - "[What you owned or shipped, with a result.]"
+      - "[A second win: performance, accessibility, a launch.]"
+    es:
+      - "[Qué fue tuyo o qué lanzaste, con un resultado.]"
+      - "[Un segundo logro: rendimiento, accesibilidad, un lanzamiento.]"
+  stack: ["[Tech]", "[Tech]", "[Tech]"]
+
+- id: neoaddition
+  company: Neoaddition
+  role:
+    en: Web Developer
+    es: Desarrollador Web
+  start: "2023"
+  end: "2024"
+  location: Querétaro, Qro
+  workMode: hybrid
+  employment: full-time
+  summary:
+    en: "[One sentence on the team, the product and what you were hired to do.]"
+    es: "[Una frase sobre el equipo, el producto y para qué te contrataron.]"
+  wins:
+    en:
+      - "[What you owned or shipped, with a result.]"
+      - "[A second win: performance, accessibility, a launch.]"
+    es:
+      - "[Qué fue tuyo o qué lanzaste, con un resultado.]"
+      - "[Un segundo logro: rendimiento, accesibilidad, un lanzamiento.]"
+  stack: ["[Tech]", "[Tech]", "[Tech]"]

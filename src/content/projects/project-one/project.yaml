@@ -1,0 +1,36 @@
+# PLACEHOLDER project from the design. Replace every [bracketed] value.
+# Text that differs by language has `en` and `es`; the rest is shared.
+title:
+  en: "[Project one]"
+  es: "[Proyecto uno]"
+category:
+  en: "[Web app]"
+  es: "[Aplicación web]"
+year: 2026 # [Year]
+summary:
+  en: "[One or two sentences: what this is, who it's for, and the single biggest thing you achieved with it.]"
+  es: "[Una o dos frases: qué es, para quién es y el mayor logro que conseguiste con él.]"
+featured: true
+order: 1
+cardStyle: highlight
+pin: accent
+# cover: ./cover.png    # optional; without it the card shows its striped colour block
+# coverAlt:
+#   en: "..."
+#   es: "..."
+role:
+  en: "[Your role]"
+  es: "[Tu rol]"
+stack: ["[Tech]", "[Tech]", "[Tech]"]
+timeline:
+  en: "[X weeks, Year]"
+  es: "[X semanas, Año]"
+liveUrl: "https://example.com" # [project-one.com]
+results:
+  - value: "[00%]"
+    label: { en: "[What improved]", es: "[Qué mejoró]" }
+  - value: "[0.0s]"
+    label: { en: "[What got faster]", es: "[Qué se volvió más rápido]" }
+  - value: "[000]"
+    label: { en: "[What grew]", es: "[Qué creció]" }
+caseStudy: true

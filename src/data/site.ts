@@ -1,6 +1,8 @@
 // One place for facts that repeat across the site (nav, hero, about, contact, footer, <head>).
 // Localized text has an `en` and an `es` value. Spanish strings are drafts pending review.
+import type { ImageMetadata } from 'astro';
 import type { Lang } from '../i18n/ui';
+import aboutPhoto from '../assets/about-photo.jpg';
 
 type Localized = Record<Lang, string>;
 
@@ -18,6 +20,8 @@ export interface Site {
   availability: Localized;
   description: Localized;
   aboutChips: Localized[];
+  /** About polaroid. Already cropped to 720×778. */
+  photo: { src: ImageMetadata; alt: Localized };
 }
 
 export const site: Site = {
@@ -46,4 +50,11 @@ export const site: Site = {
     { en: '4 years building for the web', es: '4 años construyendo para la web' },
     { en: 'Off hours: MTB', es: 'En mis ratos libres: MTB' },
   ],
+  photo: {
+    src: aboutPhoto,
+    alt: {
+      en: 'Josué Martell smiling outdoors, with green mountains and clouds behind him',
+      es: 'Josué Martell sonriendo al aire libre, con montañas verdes y nubes detrás',
+    },
+  },
 };

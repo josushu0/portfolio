@@ -1,0 +1,29 @@
+# PLACEHOLDER project from the design. Replace every [bracketed] value.
+# Text that differs by language has `en` and `es`; the rest is shared.
+title:
+  en: "[Project two]"
+  es: "[Proyecto dos]"
+category:
+  en: "[Marketing site]"
+  es: "[Sitio de marketing]"
+year: 2026 # [Year]
+summary:
+  en: "[One or two sentences: what this is, who it's for, and the single biggest thing you achieved with it.]"
+  es: "[Una o dos frases: qué es, para quién es y el mayor logro que conseguiste con él.]"
+featured: true
+order: 2
+cardStyle: primary
+pin: highlight
+# cover: ./cover.png    # optional; without it the card shows its striped colour block
+# coverAlt:
+#   en: "..."
+#   es: "..."
+role:
+  en: "[Your role]"
+  es: "[Tu rol]"
+stack: ["[Tech]", "[Tech]", "[Tech]"]
+timeline:
+  en: "[X weeks, Year]"
+  es: "[X semanas, Año]"
+repoUrl: "https://github.com/josushu0" # [link to the repo or live site]
+caseStudy: false # set to true once en.mdx and es.mdx exist
