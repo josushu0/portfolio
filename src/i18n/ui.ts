@@ -1,0 +1,66 @@
+// UI strings (chrome around the content). Content itself lives in collections and site.ts.
+// Spanish strings are drafts pending review.
+import { getRelativeLocaleUrl } from 'astro:i18n';
+
+export const languages = { en: 'English', es: 'Español' } as const;
+export type Lang = keyof typeof languages;
+export const defaultLang: Lang = 'en';
+
+export const ui = {
+  en: {
+    'nav.label': 'Primary',
+    'nav.home': 'Josué Martell, home',
+    'nav.work': 'Work',
+    'nav.about': 'About',
+    'nav.experience': 'Experience',
+    'nav.hire': 'Hire me',
+    'theme.toDark': 'Dark',
+    'theme.toLight': 'Light',
+    'theme.switchTo': 'Switch to',
+    'theme.mode': 'mode',
+    'lang.switch': 'Leer en español',
+    'footer.top': 'Back to top ↑',
+    'skip': 'Skip to content',
+  },
+  es: {
+    'nav.label': 'Principal',
+    'nav.home': 'Josué Martell, inicio',
+    'nav.work': 'Proyectos',
+    'nav.about': 'Sobre mí',
+    'nav.experience': 'Experiencia',
+    'nav.hire': 'Contrátame',
+    'theme.toDark': 'Oscuro',
+    'theme.toLight': 'Claro',
+    'theme.switchTo': 'Cambiar a modo',
+    'theme.mode': '',
+    'lang.switch': 'Read in English',
+    'footer.top': 'Volver arriba ↑',
+    'skip': 'Saltar al contenido',
+  },
+} as const satisfies Record<Lang, Record<string, string>>;
+
+export type UIKey = keyof (typeof ui)['en'];
+
+export function isLang(value: string | undefined): value is Lang {
+  return value !== undefined && value in languages;
+}
+
+export function useTranslations(lang: Lang) {
+  return (key: UIKey): string => ui[lang][key] ?? ui[defaultLang][key];
+}
+
+/** The other language (two locales). */
+export function otherLang(lang: Lang): Lang {
+  return lang === 'en' ? 'es' : 'en';
+}
+
+/** Path without the locale prefix: "/es/work/x/" -> "/work/x/". */
+export function stripLocale(pathname: string): string {
+  const stripped = pathname.replace(/^\/es(?=\/|$)/, '');
+  return stripped === '' ? '/' : stripped;
+}
+
+/** Localized URL for a locale-less path, e.g. localePath('es', '/work/x/') -> "/es/work/x/". */
+export function localePath(lang: Lang, path = '/'): string {
+  return getRelativeLocaleUrl(lang, path.replace(/^\//, ''));
+}

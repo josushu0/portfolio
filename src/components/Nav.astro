@@ -1,0 +1,128 @@
+---
+// Sticky top nav. Below 640px the section pills hide; language, theme and "Hire me" stay.
+// Links always point at the localized home + hash, so they work from case-study pages too.
+import StickerAvatar from './StickerAvatar.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { site } from '../data/site';
+import { languages, localePath, otherLang, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  /** Current path without locale prefix, used for the language switch. */
+  path: string;
+}
+const { lang, path } = Astro.props;
+const t = useTranslations(lang);
+const home = localePath(lang, '/');
+const alt = otherLang(lang);
+
+const sections = [
+  { hash: '#work', label: t('nav.work') },
+  { hash: '#about', label: t('nav.about') },
+  { hash: '#experience', label: t('nav.experience') },
+];
+---
+
+<div class="nav-bar" data-nav>
+  <div class="nav-inner">
+    <nav aria-label={t('nav.label')} class="nav">
+      <a href={`${home}#top`} class="logo" aria-label={t('nav.home')}>
+        <span class="sticker"><StickerAvatar /></span>
+        <span class="logo-name" aria-hidden="true">{site.name}</span>
+      </a>
+      <div class="actions">
+        {sections.map((s) => (
+          <a href={`${home}${s.hash}`} class="btn nb-press nav-opt">{s.label}</a>
+        ))}
+        <a href={localePath(alt, path)} hreflang={alt} lang={alt} class="btn nb-press lang-switch">
+          <span aria-hidden="true">{alt.toUpperCase()}</span>
+          <span class="sr-only">{languages[alt]}</span>
+        </a>
+        <ThemeToggle lang={lang} />
+        <a href={`${home}#contact`} class="btn nb-press hire">{t('nav.hire')}</a>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<style>
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg);
+    border-bottom: var(--line);
+  }
+  .nav-inner {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: 12px var(--gutter) 14px;
+  }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 56px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .logo:focus-visible { outline-offset: 6px; }
+  .sticker {
+    display: block;
+    flex: 0 0 auto;
+    width: 58px;
+    height: 58px;
+    margin: -8px 0;
+    transform: rotate(-6deg);
+    transition: transform .15s ease;
+  }
+  .logo:hover .sticker { transform: rotate(4deg) scale(1.06); }
+  .logo-name {
+    font-weight: 900;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .lang-switch { padding: 0 14px; }
+  .hire {
+    padding: 0 20px;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-family: var(--font-sans);
+    font-stretch: 100%;
+    font-weight: 800;
+    font-size: 15px;
+  }
+
+  /* Section pills hide when they'd push the nav to a third row. The design hid them at 640px;
+     English needs 680px to avoid a 3-row band, and the longer Spanish labels need 860px. */
+  @media (max-width: 680px) {
+    .nav-opt { display: none; }
+  }
+  @media (max-width: 860px) {
+    :global(:lang(es)) .nav-opt { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sticker { transition: none; }
+  }
+</style>
+
+<script>
+  // Anchor targets clear the sticky nav whatever its height (1 row on desktop, 2 on phones).
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  if (nav) {
+    const setOffset = () => document.documentElement.style.setProperty('--nav-h', `${nav.offsetHeight}px`);
+    new ResizeObserver(setOffset).observe(nav);
+    setOffset();
+  }
+</script>

@@ -25,7 +25,8 @@
 
   --page-max: 1440px;
   --gutter: clamp(20px, 4vw, 56px);
-  --nav-offset: 104px;
+  /* --nav-h is measured by Nav.astro; 84px = the desktop nav, the fallback without JS. */
+  --nav-offset: calc(var(--nav-h, 84px) + 20px);
 }
 
 /* ---------- Base ---------- */
@@ -48,8 +49,9 @@ body { margin: 0; }
 img, svg, video { display: block; max-width: 100%; }
 img { height: auto; }
 
+/* Low specificity so component link colours (and .btn variants) always win. */
 a { color: var(--ink); }
-a:hover { color: var(--label); }
+:where(a:not(.btn)):hover { color: var(--label); }
 
 button { font: inherit; color: inherit; }
 

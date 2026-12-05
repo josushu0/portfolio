@@ -1,0 +1,43 @@
+---
+// Die-cut sticker avatar. Colours come from the --av-* tokens, so it follows the page theme
+// (dark only swaps --av-shadow to foam). Needs <AvatarDefs /> on the page (BaseLayout renders it).
+interface Props {
+  /** Accessible name. Omit (or pass "") when the surrounding link already names it. */
+  label?: string;
+  class?: string;
+}
+const { label = '', class: className } = Astro.props;
+---
+
+<svg class:list={['sticker-avatar', className]} viewBox="0 0 1903 1903" focusable="false" role={label ? 'img' : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : 'true'}>
+  <use href="#av-sil" transform="translate(44 44)" style="fill: var(--av-shadow, var(--av-line)); stroke: var(--av-shadow, var(--av-line)); stroke-width: 120; stroke-linejoin: round" />
+  <use href="#av-sil" style="fill: var(--av-edge, var(--av-line)); stroke: var(--av-edge, var(--av-line)); stroke-width: 120; stroke-linejoin: round" />
+  <use href="#av-sil" style="fill: var(--av-sticker); stroke: var(--av-sticker); stroke-width: 84; stroke-linejoin: round" />
+  <use href="#av-head" style="fill: #8C5A2B; stroke: var(--av-inline, var(--av-line)); stroke-width: 18; stroke-linejoin: round" />
+  <use href="#av-shade-nose" style="fill: #452811" opacity="0.3" />
+  <use href="#av-ear" style="fill: #8C5A2B; stroke: var(--av-inline, var(--av-line)); stroke-width: 18; stroke-linejoin: round" />
+  <use href="#av-shade-ear" style="fill: #452811" opacity="0.3" />
+  <use href="#av-mouth" style="fill: var(--av-mouth); stroke: var(--av-inline, var(--av-line)); stroke-width: 18; stroke-linejoin: round" />
+  <use href="#av-teeth" mask="url(#av-teeth-mask)" style="fill: var(--av-teeth)" />
+  <use href="#av-mouth" style="fill: none; stroke: var(--av-inline, var(--av-line)); stroke-width: 18; stroke-linejoin: round" />
+  <use href="#av-eye-r" style="fill: #2A1200" />
+  <use href="#av-eye-l" style="fill: #2A1200" />
+  <use href="#av-brow-r" style="fill: var(--av-hair)" />
+  <use href="#av-brow-l" style="fill: var(--av-hair)" />
+  <use href="#av-side" mask="url(#av-side-mask)" style="fill: var(--av-hair)" />
+  <use href="#av-hair" style="fill: var(--av-hair); stroke: var(--av-inline, var(--av-line)); stroke-width: 18; stroke-linejoin: round" />
+  <use href="#av-lens-r" style="fill: var(--av-lens); opacity: 0.4" />
+  <use href="#av-lens-l" style="fill: var(--av-lens); opacity: 0.4" />
+  <g clip-path="url(#av-lens-clip)" style="fill: #FFFFFF; opacity: 0.75">
+  <rect x="650" y="640" width="54" height="640" transform="rotate(30 780 980)" />
+  <rect x="726" y="640" width="20" height="640" transform="rotate(30 780 980)" />
+  <rect x="225" y="660" width="42" height="600" transform="rotate(30 315 965)" />
+  <rect x="284" y="660" width="16" height="600" transform="rotate(30 315 965)" />
+  </g>
+  <use href="#av-temple" style="fill: var(--av-hair); stroke: var(--av-inline, var(--av-line)); stroke-width: 9; stroke-linejoin: round" />
+  <use href="#av-frame" style="fill: var(--av-hair); stroke: var(--av-inline, var(--av-line)); stroke-width: 9; stroke-linejoin: round" />
+</svg>
+
+<style>
+  .sticker-avatar { display: block; width: 100%; height: 100%; overflow: visible; }
+</style>

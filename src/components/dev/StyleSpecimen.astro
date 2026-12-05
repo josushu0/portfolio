@@ -1,0 +1,107 @@
+---
+// TEMPORARY style specimen (steps 2–3 review). Delete when the real home sections land in step 5.
+
+const pairs = [
+  ['primary', 'on-primary'],
+  ['highlight', 'on-highlight'],
+  ['accent', 'on-accent'],
+  ['accent3', 'on-accent3'],
+  ['solid', 'solid-fg'],
+  ['footer-bg', 'footer-fg'],
+  ['term-bg', 'term-fg'],
+  ['surface', 'ink'],
+];
+const singles = ['bg', 'work-bg', 'muted', 'label', 'status', 'focus', 'footer-link', 'solid-hi', 'term-1', 'term-2'];
+---
+
+<section id="work" class="bg-grid">
+  <div class="container stack">
+    <div class="row">
+      <span class="label" style="font-size:13px">// step 2 · style specimen</span>
+    </div>
+    <h1 class="headline" style="font-size:clamp(72px,12vw,172px);font-stretch:112%;line-height:.85;letter-spacing:-.05em">Web<br />developer.</h1>
+    <p class="mono" style="margin:0;font-size:15px;font-weight:600">Martian Mono at 87.5% width<span class="nb-caret">_</span></p>
+  </div>
+</section>
+
+<section id="about" class="container stack" style="padding-block:64px">
+  <span class="label">// 01 · type</span>
+  <h2 class="headline" style="font-size:clamp(48px,6.4vw,92px)">Selected work</h2>
+  <p style="margin:0;max-width:60ch;font-size:19px;line-height:1.5">
+    Archivo body copy. Acentos y eñes: café, Querétaro, ¿qué tal? ¡Hola! The width axis is
+    live when the headline above looks noticeably wider than this paragraph.
+  </p>
+  <div class="row" style="justify-content:flex-start;gap:24px">
+    <span style="font-weight:900;font-stretch:62%;font-size:40px">wdth 62</span>
+    <span style="font-weight:900;font-stretch:100%;font-size:40px">wdth 100</span>
+    <span style="font-weight:900;font-stretch:125%;font-size:40px">wdth 125</span>
+  </div>
+  <div class="row" style="justify-content:flex-start;gap:24px">
+    <span class="mono" style="font-size:20px;font-stretch:75%">mono 75</span>
+    <span class="mono" style="font-size:20px">mono 87.5</span>
+    <span class="mono" style="font-size:20px;font-stretch:112.5%">mono 112.5</span>
+  </div>
+</section>
+
+<section id="experience" class="container stack" style="padding-block:0 64px">
+  <span class="label">// 02 · tokens</span>
+  <div class="swatches">
+    {pairs.map(([bg, fg]) => (
+      <div class="swatch" style={`background:var(--${bg});color:var(--${fg})`}>
+        <strong>Aa</strong>
+        <span class="mono">--{bg}<br />--{fg}</span>
+      </div>
+    ))}
+    {singles.map((t) => (
+      <div class="swatch" style={`background:var(--${t})`}>
+        <span class="mono chip">--{t}</span>
+      </div>
+    ))}
+  </div>
+</section>
+
+<section id="contact" class="bg-grid" style="border-top:var(--line);padding-block:64px">
+  <div class="container stack">
+    <span class="label">// 03 · building blocks</span>
+    <div class="row" style="justify-content:flex-start;gap:20px">
+      <a class="btn nb-press" href="#about">Work</a>
+      <a class="btn nb-press" href="#contact" style="background:var(--primary);color:var(--on-primary)">Hire me</a>
+      <a class="btn nb-press" href="#experience" style="background:var(--highlight);color:var(--on-highlight)">See the work ↓</a>
+    </div>
+    <p style="margin:0;font-size:19px">An <a class="nb-line" href="#top">underlined nb-line link</a> for contact and case-study copy.</p>
+    <div class="row" style="justify-content:flex-start;gap:40px;padding-top:24px">
+      <a class="card nb-pin" href="#contact" style="transform:rotate(-2deg)">
+        <span class="tape"></span>
+        <span class="card-top" style="background:var(--highlight);color:var(--on-highlight)">Web app · 2026</span>
+        <span class="card-body headline" style="font-size:32px">Pinned card</span>
+      </a>
+      <a class="card nb-pin" href="#contact" style="transform:rotate(1.5deg)">
+        <span class="card-top" style="background:var(--term-bg);color:var(--term-fg)"><span style="color:var(--term-1)">$</span>&nbsp;npm i <span style="color:var(--term-2)">pkg</span></span>
+        <span class="card-body headline" style="font-size:32px">Hover me</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  section#work .container { padding-block: clamp(56px, 7vw, 104px); }
+  .stack { display: flex; flex-direction: column; gap: 28px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+  .swatch {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    min-height: 120px; padding: 14px; border: var(--line); box-shadow: var(--sh-4); font-size: 12px;
+  }
+  .swatch strong { font-size: 36px; font-weight: 900; font-stretch: 112%; }
+  .chip { align-self: flex-start; background: var(--surface); color: var(--ink); padding: 2px 6px; border: 2px solid var(--ink); }
+  .card {
+    position: relative; display: flex; flex-direction: column; width: 280px;
+    background: var(--surface); color: var(--ink); border: var(--line); box-shadow: var(--sh-8);
+  }
+  .card-top { padding: 10px 14px; border-bottom: var(--line); font-family: var(--font-mono); font-stretch: 87.5%; font-size: 12px; font-weight: 700; }
+  .card-body { padding: 40px 14px; }
+  .tape {
+    position: absolute; top: -14px; left: 50%; width: 96px; height: 26px; translate: -50% 0; rotate: -4deg;
+    background: color-mix(in srgb, var(--highlight) 85%, transparent);
+  }
+</style>
