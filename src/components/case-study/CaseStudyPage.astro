@@ -1,0 +1,267 @@
+---
+// /work/<slug>/ and /es/work/<slug>/: header + meta grid, browser-frame hero shot,
+// the MDX write-up, and the "Next project" band.
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from './Section.astro';
+import CodeBlock from './CodeBlock.astro';
+import Screens from './Screens.astro';
+import Results from './Results.astro';
+import { homeCopy } from '../../i18n/home';
+import { localePath, useTranslations, type Lang } from '../../i18n/ui';
+import type { Project } from '../../lib/content';
+
+interface Props {
+  lang: Lang;
+  project: Project;
+  body: CollectionEntry<'caseStudies'>;
+  next?: Project;
+}
+const { lang, project: p, body, next } = Astro.props;
+const t = useTranslations(lang);
+const { Content } = await render(body);
+const workHref = `${localePath(lang, '/')}#work`;
+
+const host = (url: string) => new URL(url).host.replace(/^www\./, '');
+const link = p.liveUrl
+  ? { label: t('cs.live'), href: p.liveUrl, text: host(p.liveUrl) }
+  : p.repoUrl
+    ? { label: t('cs.code'), href: p.repoUrl, text: host(p.repoUrl) + new URL(p.repoUrl).pathname }
+    : undefined;
+const meta = [
+  { label: t('cs.role'), value: p.role },
+  { label: t('cs.stack'), value: p.stack.join(', ') },
+  { label: t('cs.timeline'), value: p.timeline },
+];
+---
+
+<BaseLayout title={p.title} description={p.summary}>
+  <section class="cs-header bg-grid" aria-labelledby="cs-title">
+    <div class="cs-wrap cs-header-inner">
+      <a href={workHref} class="back mono">{t('cs.allWork')}</a>
+      <div class="chips mono">
+        <span class="chip-solid">{t('cs.number')} {p.number}</span>
+        <span class="chip-category">{p.category}</span>
+      </div>
+      <h1 id="cs-title">{p.title}</h1>
+      <p class="summary">{p.summary}</p>
+
+      <div class="meta">
+        <dl class="meta-grid">
+          {meta.map((m) => (
+            <div>
+              <dt class="mono">{m.label}</dt>
+              <dd>{m.value}</dd>
+            </div>
+          ))}
+          {link && (
+            <div>
+              <dt class="mono">{link.label}</dt>
+              <dd><a href={link.href} rel="noopener">{link.text} ↗</a></dd>
+            </div>
+          )}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="cs-wrap">
+    <div class="browser">
+      <div class="browser-bar">
+        <span class="browser-dot" aria-hidden="true"></span>
+        <span class="browser-dot" aria-hidden="true"></span>
+        <span class="browser-dot" aria-hidden="true"></span>
+        {link && <span class="browser-url mono">{host(link.href)}</span>}
+      </div>
+      {
+        p.cover ? (
+          <Image class="browser-shot" src={p.cover} alt={p.coverAlt ?? ''} widths={[640, 1280, 1920]} sizes="(max-width: 1320px) 100vw, 1256px" loading="eager" />
+        ) : (
+          <div class="browser-placeholder">
+            <span class="mono">{t('cs.heroPlaceholder')}</span>
+          </div>
+        )
+      }
+    </div>
+  </div>
+
+  <section class="cs-body" aria-label={t('cs.writeup')}>
+    <div class="cs-wrap cs-body-inner">
+      <Content components={{ Section, CodeBlock, Screens, Results }} results={p.results} />
+    </div>
+  </section>
+
+  <a href={next ? next.href : workHref} class="next">
+    <span class="cs-wrap next-inner">
+      <span class="next-text">
+        <span class="mono next-label">{next ? t('cs.next') : t('cs.more')}</span>
+        <span class="next-title">{next ? next.title : homeCopy[lang].work.title}</span>
+      </span>
+      <span class="next-arrow" aria-hidden="true">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M4 12h16M13 5l7 7-7 7" /></svg>
+      </span>
+    </span>
+  </a>
+</BaseLayout>
+
+<style>
+  .cs-wrap {
+    display: block;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding-inline: clamp(16px, 4vw, 32px);
+  }
+
+  /* ---- Header ---- */
+  .cs-header { padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(56px, 7vw, 88px); }
+  .cs-header-inner { display: flex; flex-direction: column; gap: 28px; }
+  .back {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; font-weight: 600; }
+  .chip-solid { padding: 6px 12px; background: var(--solid); color: var(--solid-fg); }
+  .chip-category { padding: 6px 12px; background: var(--highlight); color: var(--on-highlight); border: 2px solid var(--ink); }
+  h1 {
+    margin: 0;
+    font-weight: 900;
+    font-stretch: 115%;
+    font-size: clamp(56px, 9vw, 136px);
+    line-height: 0.88;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    overflow-wrap: break-word;
+  }
+  .summary { margin: 0; max-width: 720px; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.5; }
+
+  /* Meta grid: every cell draws its right + bottom line; the outer clip hides the ones on the edge,
+     so the grid looks right however the cells wrap. */
+  .meta {
+    margin-top: 16px;
+    background: var(--surface);
+    border: var(--line);
+    box-shadow: var(--sh-10);
+    overflow: hidden;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    margin: 0 -3px -3px 0;
+  }
+  .meta-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 22px 24px;
+    border-right: var(--line);
+    border-bottom: var(--line);
+  }
+  dt { font-size: 13px; font-weight: 700; text-transform: uppercase; color: var(--label); }
+  dd { margin: 0; font-weight: 800; font-size: 19px; overflow-wrap: anywhere; }
+
+  /* ---- Hero shot ---- */
+  .browser {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 16 / 9;
+    background: var(--highlight);
+    border: var(--line);
+    box-shadow: var(--sh-10);
+    overflow: hidden;
+  }
+  .browser-bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 18px;
+    background: var(--surface);
+    border-bottom: var(--line);
+  }
+  .browser-dot { width: 14px; height: 14px; border: 2px solid var(--ink); }
+  .browser-url {
+    margin-left: 10px;
+    padding: 3px 12px;
+    border: 2px solid var(--ink);
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .browser-placeholder {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background-image: repeating-linear-gradient(-45deg, rgba(13, 13, 13, 0.09) 0 14px, transparent 14px 28px);
+  }
+  .browser-placeholder span {
+    padding: 10px 16px;
+    background: var(--surface);
+    border: var(--line);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .browser :global(.browser-shot) { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: top; }
+
+  /* ---- Write-up ---- */
+  .cs-body { padding-top: clamp(80px, 10vw, 128px); padding-bottom: clamp(72px, 9vw, 112px); }
+  .cs-body-inner { display: flex; flex-direction: column; gap: 88px; }
+
+  /* ---- Next project ---- */
+  .next {
+    display: block;
+    background: var(--highlight);
+    color: var(--on-highlight);
+    border-top: var(--line);
+    border-bottom: var(--line);
+    text-decoration: none;
+  }
+  .next:hover { color: var(--on-highlight); }
+  .next:focus-visible { outline-offset: -8px; }
+  .next-inner {
+    padding-block: clamp(56px, 7vw, 88px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+  .next-text { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .next-label { font-size: 15px; font-weight: 700; }
+  .next-title {
+    font-weight: 900;
+    font-stretch: 115%;
+    font-size: clamp(44px, 6.4vw, 96px);
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+    overflow-wrap: break-word;
+  }
+  .next-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 96px;
+    height: 96px;
+    background: var(--solid);
+    color: var(--solid-hi);
+    border: var(--line);
+    box-shadow: var(--sh-6);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .next:hover .next-arrow { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--ink); }
+  @media (prefers-reduced-motion: reduce) {
+    .next-arrow { transition: none; }
+  }
+</style>

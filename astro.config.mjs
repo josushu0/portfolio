@@ -14,5 +14,10 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
 
+  markdown: {
+    // Code colours come from CSS variables (see global.css), so they follow the light/dark theme.
+    shikiConfig: { theme: 'css-variables', wrap: true },
+  },
+
   integrations: [mdx()],
 });

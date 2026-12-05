@@ -1,0 +1,63 @@
+---
+// A numbered write-up section: "01 /" + title on the left, prose on the right.
+// Plain Markdown inside (paragraphs, lists, links, inline code) gets the design's styles.
+interface Props {
+  n: string; // "01"
+  title: string;
+}
+const { n, title } = Astro.props;
+const id = `s-${n}`;
+---
+
+<section class="cs-section" aria-labelledby={id}>
+  <div class="cs-section-head">
+    <span class="label">{n} /</span>
+    <h2 id={id}>{title}</h2>
+  </div>
+  <div class="cs-prose">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .cs-section { display: flex; flex-wrap: wrap; gap: 24px 64px; }
+  .cs-section-head { flex: 1 1 260px; max-width: 340px; }
+  h2 {
+    margin: 8px 0 0;
+    font-weight: 900;
+    font-stretch: 112%;
+    font-size: 44px;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  .cs-prose { flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+  .cs-prose :global(p) { margin: 0; font-size: 20px; line-height: 1.6; }
+  /* Consecutive paragraphs sit a little closer, as in the design (20px). */
+  .cs-prose :global(p + p) { margin-top: -8px; }
+  .cs-prose :global(a:not([class])) { font-weight: 700; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  .cs-prose :global(:not(pre) > code) {
+    padding: 1px 6px;
+    background: var(--bg);
+    border: 2px solid var(--ink);
+    font-size: 0.85em;
+  }
+
+  /* Markdown lists (no class; component lists like Results keep their own styles):
+     square bullets cycling highlight → primary → accent. */
+  .cs-prose :global(ul:not([class])) { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .cs-prose :global(ul:not([class]) > li) { position: relative; padding-left: 28px; font-size: 18px; line-height: 1.5; }
+  .cs-prose :global(ul:not([class]) > li::before) {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    background: var(--highlight);
+    border: 2px solid var(--ink);
+  }
+  .cs-prose :global(ul:not([class]) > li:nth-child(3n + 2)::before) { background: var(--primary); }
+  .cs-prose :global(ul:not([class]) > li:nth-child(3n + 3)::before) { background: var(--accent); }
+  .cs-prose :global(ol:not([class])) { margin: 0; padding-left: 1.4em; font-size: 18px; line-height: 1.5; }
+</style>

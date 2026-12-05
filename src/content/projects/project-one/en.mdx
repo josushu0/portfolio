@@ -1,5 +1,7 @@
-{/* PLACEHOLDER case study from the design. Section, CodeBlock, Screens and Results come from the
-    case study page, so no imports are needed. Facts (role, stack, result numbers) live in project.yaml. */}
+{/* PLACEHOLDER case study from the design.
+    Section, CodeBlock, Screens and Results come from the case study page: no imports needed.
+    Facts (role, stack, result numbers) live in project.yaml; props.results passes the numbers in.
+    Real screenshots: import shot from './shot.png' then <Screens shots={[{ src: shot, alt: '…' }]} /> */}
 
 <Section n="01" title="The problem">
 [What wasn't working before you got involved? Who felt the pain, and how did you know?]
@@ -23,11 +25,12 @@ export function doTheThing() {
 - [Key feature or decision two]
 - [Key feature or decision three]
 
-<Screens shots={[{ label: '[DETAIL SCREENSHOT]' }, { label: '[MOBILE SCREENSHOT]' }]} />
 </Section>
 
+<Screens shots={[{ label: '[DETAIL SCREENSHOT]' }, { label: '[MOBILE SCREENSHOT]' }]} />
+
 <Section n="03" title="Results">
-<Results />
+<Results items={props.results} />
 
 [What you learned, or what you'd do differently next time.]
 </Section>

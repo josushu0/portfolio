@@ -29,6 +29,21 @@
   --nav-offset: calc(var(--nav-h, 84px) + 20px);
 }
 
+/* Code highlighting (Shiki css-variables theme): the design's terminal palette. */
+:root {
+  --astro-code-foreground: var(--term-fg);
+  --astro-code-background: var(--term-bg);
+  --astro-code-token-keyword: var(--term-1);
+  --astro-code-token-constant: var(--term-1);
+  --astro-code-token-comment: var(--term-2);
+  --astro-code-token-string: var(--term-2);
+  --astro-code-token-string-expression: var(--term-2);
+  --astro-code-token-function: var(--term-fg);
+  --astro-code-token-parameter: var(--term-fg);
+  --astro-code-token-punctuation: var(--term-fg);
+  --astro-code-token-link: var(--term-1);
+}
+
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 
