@@ -30,8 +30,8 @@ const mode = t('theme.mode');
   @media (max-width: 400px) {
     :global(:lang(es)) .theme-toggle .text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   }
-  /* No JS = no data-theme = the toggle can't work, so don't show it. */
-  :global(html:not([data-theme])) .theme-toggle { display: none; }
+  /* Without JS the toggle can't work, so don't show it. */
+  :global(html:not([data-js])) .theme-toggle { display: none; }
 </style>
 
 <script>

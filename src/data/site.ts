@@ -38,8 +38,8 @@ export const site: Site = {
     es: 'Soy Josué Martell. Construyo sitios y aplicaciones web rápidos, accesibles e inconfundibles, para clientes en cualquier lugar.',
   },
   availability: {
-    en: 'Open to freelance / full-time work',
-    es: 'Disponible para freelance / tiempo completo',
+    en: 'Open to freelance/full-time work',
+    es: 'Disponible para freelance/tiempo completo',
   },
   description: {
     en: 'Josué Martell, web developer in Querétaro. Fast, accessible, unmistakable websites and web apps.',

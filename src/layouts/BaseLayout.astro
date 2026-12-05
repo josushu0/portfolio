@@ -43,7 +43,7 @@ const alternates = (Object.keys(languages) as Lang[]).map((l) => ({
     <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
     <meta name="generator" content={Astro.generator} />
     <slot name="head" />
-    <!-- Theme before first paint: saved choice, else the system setting. -->
+    <!-- Before first paint: mark JS as available, then pick the theme (saved choice, else the system setting). -->
     <script is:inline>
       (function () {
         var saved = null;
@@ -51,6 +51,7 @@ const alternates = (Object.keys(languages) as Lang[]).map((l) => ({
         var theme = saved === 'light' || saved === 'dark' ? saved
           : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         document.documentElement.dataset.theme = theme;
+        document.documentElement.dataset.js = '';
       })();
     </script>
   </head>
