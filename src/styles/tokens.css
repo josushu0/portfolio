@@ -1,0 +1,80 @@
+/* Colour tokens from the final design (Rosé Pine: Dawn + #191724 ink for light, Main for dark).
+   Source: portfolio-design/handover/design-reference/tokens.css (2026-12-04), values unchanged.
+   Theme = data-theme="light|dark" on <html>, set before paint by the inline script in BaseLayout.
+   Every --x that carries text has an --on-x partner; all pairs pass WCAG AA 4.5:1. */
+:root, [data-theme="light"] {
+  --av-line:#191724;
+  --av-hair:#191724;
+  --av-mouth:#FFFAF3;
+  --av-teeth:#CECACD;
+  --av-lens:#9CCFD8;
+  --av-sticker:#FFFAF3;
+  --bg:#FAF4ED;
+  --surface:#FFFAF3;
+  --ink:#191724;
+  --muted:#575279;
+  --grid:rgba(25,23,36,0.07);
+  --primary:#286983;
+  --on-primary:#FFFAF3;
+  --highlight:#EA9D34;
+  --on-highlight:#191724;
+  --accent:#D7827E;
+  --on-accent:#191724;
+  --accent3:#56949F;
+  --on-accent3:#191724;
+  --label:#286983;
+  --label-work:#286983;
+  --focus:#286983;
+  --work-bg:#F2E9E1;
+  --work-dot:rgba(25,23,36,0.18);
+  --footer-bg:#191724;
+  --footer-fg:#FAF4ED;
+  --footer-link:#EA9D34;
+  --status:#56949F;
+  --logo-bg:#286983;
+  --logo-fg:#FFFAF3;
+  --solid:#191724;
+  --solid-fg:#FAF4ED;
+  --solid-hi:#F6C177;
+  --term-bg:#191724;
+  --term-fg:#E0DEF4;
+  --term-1:#F6C177;
+  --term-2:#9CCFD8;
+  color-scheme:light;
+}
+
+[data-theme="dark"] {
+  --av-shadow:#9CCFD8;
+  --bg:#191724;
+  --surface:#1F1D2E;
+  --ink:#E0DEF4;
+  --muted:#908CAA;
+  --grid:rgba(224,222,244,0.05);
+  --primary:#31748F;
+  --on-primary:#FFFFFF;
+  --highlight:#F6C177;
+  --on-highlight:#191724;
+  --accent:#EBBCBA;
+  --on-accent:#191724;
+  --accent3:#9CCFD8;
+  --on-accent3:#191724;
+  --label:#9CCFD8;
+  --label-work:#9CCFD8;
+  --focus:#9CCFD8;
+  --work-bg:#26233A;
+  --work-dot:rgba(224,222,244,0.14);
+  --footer-bg:#12101B;
+  --footer-fg:#E0DEF4;
+  --footer-link:#F6C177;
+  --status:#9CCFD8;
+  --logo-bg:#31748F;
+  --logo-fg:#FFFFFF;
+  --solid:#E0DEF4;
+  --solid-fg:#191724;
+  --solid-hi:#191724;
+  --term-bg:#12101B;
+  --term-fg:#E0DEF4;
+  --term-1:#F6C177;
+  --term-2:#9CCFD8;
+  color-scheme:dark;
+}
