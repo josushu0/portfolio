@@ -4,7 +4,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 
 export const languages = { en: 'English', es: 'Español' } as const;
 export type Lang = keyof typeof languages;
-export const defaultLang: Lang = 'en';
+export const defaultLang: Lang = 'es';
 
 export const ui = {
   en: {
@@ -92,13 +92,13 @@ export function otherLang(lang: Lang): Lang {
   return lang === 'en' ? 'es' : 'en';
 }
 
-/** Path without the locale prefix: "/es/work/x/" -> "/work/x/". */
+/** Path without the locale prefix: "/en/work/x/" -> "/work/x/". */
 export function stripLocale(pathname: string): string {
-  const stripped = pathname.replace(/^\/es(?=\/|$)/, '');
+  const stripped = pathname.replace(/^\/en(?=\/|$)/, '');
   return stripped === '' ? '/' : stripped;
 }
 
-/** Localized URL for a locale-less path, e.g. localePath('es', '/work/x/') -> "/es/work/x/". */
+/** Localized URL for a locale-less path, e.g. localePath('en', '/work/x/') -> "/en/work/x/". */
 export function localePath(lang: Lang, path = '/'): string {
   return getRelativeLocaleUrl(lang, path.replace(/^\//, ''));
 }

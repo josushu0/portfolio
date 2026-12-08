@@ -4,9 +4,9 @@ import CaseStudyPage from '../../components/case-study/CaseStudyPage.astro';
 import { getCaseStudies } from '../../lib/content';
 
 export const getStaticPaths = (async () =>
-  (await getCaseStudies('en')).map((cs) => ({ params: { slug: cs.project.slug }, props: cs }))) satisfies GetStaticPaths;
+  (await getCaseStudies('es')).map((cs) => ({ params: { slug: cs.project.slug }, props: cs }))) satisfies GetStaticPaths;
 
 const { project, body, next } = Astro.props;
 ---
 
-<CaseStudyPage lang="en" project={project} body={body} next={next} />
+<CaseStudyPage lang="es" project={project} body={body} next={next} />

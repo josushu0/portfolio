@@ -8,9 +8,9 @@ export default defineConfig({
   site: 'https://josuemartell.dev',
 
   i18n: {
-    locales: ['en', 'es'],
-    defaultLocale: 'en',
-    // English at /, Spanish at /es/. No automatic redirect by browser language.
+    locales: ['es', 'en'],
+    defaultLocale: 'es',
+    // Spanish at /, English at /en/. No automatic redirect by browser language.
     routing: { prefixDefaultLocale: false },
   },
 
