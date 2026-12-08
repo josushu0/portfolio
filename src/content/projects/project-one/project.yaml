@@ -10,7 +10,7 @@ year: 2026 # [Year]
 summary:
   en: "[One or two sentences: what this is, who it's for, and the single biggest thing you achieved with it.]"
   es: "[Una o dos frases: qué es, para quién es y el mayor logro que conseguiste con él.]"
-featured: true
+featured: false
 order: 1
 cardStyle: highlight
 pin: accent
