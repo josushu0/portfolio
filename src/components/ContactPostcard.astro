@@ -1,6 +1,7 @@
 ---
 // 05 · Contact: a taped postcard. Left half = message, right half = stamp + "Send to" links.
 import SectionHead from './SectionHead.astro';
+import StickerAvatar from './StickerAvatar.astro';
 import { site } from '../data/site';
 import { homeCopy } from '../i18n/home';
 import type { Lang } from '../i18n/ui';
@@ -32,7 +33,7 @@ const year = new Date().getFullYear();
         <div class="half half-right">
           <div class="stamp" aria-hidden="true">
             <div class="stamp-face">
-              <span class="stamp-code">&lt;/&gt;</span>
+              <span class="stamp-avatar"><StickerAvatar /></span>
               <span class="stamp-city mono">{copy.stampCity} · {year}</span>
             </div>
             <span class="ring mono">{copy.ring.map((line, i) => <>{i > 0 && <br />}{line}</>)}</span>
@@ -134,7 +135,9 @@ const year = new Date().getFullYear();
     color: var(--on-accent);
     border: var(--line);
   }
-  .stamp-code { font-weight: 900; font-size: 26px; line-height: 0.9; }
+  /* The sticker avatar as the stamp's picture (the design had a </> glyph here). */
+  .stamp-avatar { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding-bottom: 6px; }
+  .stamp-avatar :global(.sticker-avatar) { width: 76px; height: 76px; transform: rotate(-6deg); }
   .stamp-city { font-size: 11px; font-weight: 700; }
   .ring {
     position: absolute;
