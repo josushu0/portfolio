@@ -1,5 +1,5 @@
 // One place for facts that repeat across the site (nav, hero, about, contact, footer, <head>).
-// Localized text has an `en` and an `es` value. Spanish strings are drafts pending review.
+// Localized text has an `en` and an `es` value.
 import type { ImageMetadata } from 'astro';
 import type { Lang } from '../i18n/ui';
 import aboutPhoto from '../assets/about-photo.jpg';
@@ -35,11 +35,11 @@ export const site: Site = {
   title: { en: 'Web developer', es: 'Desarrollador web' },
   intro: {
     en: "I'm Josué Martell. I build fast, accessible, unmistakable websites and web apps, for clients anywhere.",
-    es: 'Soy Josué Martell. Construyo sitios y aplicaciones web rápidos, accesibles e inconfundibles, para clientes en cualquier lugar.',
+    es: 'Soy Josué Martell. Desarrollo sitios y aplicaciones web rápidos, accesibles e inconfundibles, para clientes en cualquier lugar.',
   },
   availability: {
     en: 'Open to freelance/full-time work',
-    es: 'Disponible para freelance/tiempo completo',
+    es: 'Disponible para freelance o tiempo completo',
   },
   description: {
     en: 'Josué Martell, web developer in Querétaro. Fast, accessible, unmistakable websites and web apps.',
@@ -47,8 +47,8 @@ export const site: Site = {
   },
   aboutChips: [
     { en: 'Based in Querétaro, Qro', es: 'Vivo en Querétaro, Qro' },
-    { en: '4 years building for the web', es: '4 años construyendo para la web' },
-    { en: 'Off hours: MTB', es: 'En mis ratos libres: MTB' },
+    { en: '4 years building for the web', es: '4 años desarrollando para la web' },
+    { en: 'Off hours: MTB', es: 'En mis ratos libres: bici de montaña' },
   ],
   photo: {
     src: aboutPhoto,

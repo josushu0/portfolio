@@ -1,5 +1,4 @@
 // UI strings (chrome around the content). Content itself lives in collections and site.ts.
-// Spanish strings are drafts pending review.
 import { getRelativeLocaleUrl } from 'astro:i18n';
 
 export const languages = { en: 'English', es: 'Español' } as const;
@@ -61,13 +60,13 @@ export const ui = {
     'exp.full-time': 'Tiempo completo',
     'exp.part-time': 'Medio tiempo',
     'exp.freelance': 'Freelance',
-    'exp.internship': 'Prácticas',
+    'exp.internship': 'Prácticas profesionales',
     'cs.allWork': '← Todos los proyectos',
     'cs.number': 'Caso de estudio',
     'cs.role': 'Rol',
     'cs.stack': 'Stack',
     'cs.timeline': 'Duración',
-    'cs.live': 'En vivo',
+    'cs.live': 'Sitio',
     'cs.code': 'Código',
     'cs.writeup': 'Desarrollo del proyecto',
     'cs.snippet': 'fragmento',

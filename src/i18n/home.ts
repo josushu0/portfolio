@@ -1,5 +1,5 @@
-// Copy for the home page sections. English is the design's final copy; Spanish is a draft pending review.
-// Arrays of lines render with <br> between them. [Bracketed] text is a placeholder.
+// Copy for the home page sections, in English and Spanish.
+// Arrays of lines render with <br> between them.
 import type { Lang } from './ui';
 
 interface BioPart { text: string; mark?: 'highlight' | 'accent3' }
@@ -78,7 +78,7 @@ export const homeCopy: Record<Lang, HomeCopy> = {
       signature: '— Josué Martell',
       sendTo: 'Send to',
       ring: ['Open', 'for', 'work'],
-      stampCity: '[CITY]',
+      stampCity: 'Querétaro',
     },
   },
   es: {
@@ -92,11 +92,11 @@ export const homeCopy: Record<Lang, HomeCopy> = {
     work: {
       label: '// 02 · proyectos',
       title: 'Proyectos',
-      intro: 'Cosas que he construido, clavadas en la pared como en un estudio. Elige una para leer la historia.',
+      intro: 'Cosas que he construido, clavadas en la pared de mi estudio. Elige una para conocer su historia.',
       note: {
-        label: '// nota personal',
+        label: '// nota mental',
         title: ['Más en', 'GitHub →'],
-        text: 'Proyectos personales, experimentos y el código detrás de estos.',
+        text: 'Proyectos personales, experimentos y el código detrás de lo que ves aquí.',
       },
     },
     about: {
@@ -104,10 +104,10 @@ export const homeCopy: Record<Lang, HomeCopy> = {
       title: ['Hola, soy', 'Josué Martell.'],
       bio: [
         { text: 'Soy desarrollador web. Me gusta construir cosas que ' },
-        { text: 'cargan rápido', mark: 'highlight' },
+        { text: 'carguen rápido', mark: 'highlight' },
         { text: ', ' },
-        { text: 'funcionan para todos', mark: 'accent3' },
-        { text: ' y tienen un poco de personalidad.' },
+        { text: 'funcionen para todos', mark: 'accent3' },
+        { text: ' y tengan un poco de personalidad.' },
       ],
       tag: 'Ese soy yo ↖',
       caption: 'Josué Martell · Cadereyta, 2025',
@@ -124,11 +124,11 @@ export const homeCopy: Record<Lang, HomeCopy> = {
       intro: 'Proyectos, preguntas o solo para saludar. Respondo todos los mensajes.',
       cardTitle: ['¿Tienes una idea?', 'Hagámosla.'],
       cardText:
-        'Estoy disponible para trabajo freelance o de tiempo completo: sitios web, aplicaciones web y, de vez en cuando, rescatar alguno que va lento. Cuéntame qué estás haciendo y para cuándo lo necesitas.',
+        'Estoy disponible para trabajo freelance o de tiempo completo: sitios web, aplicaciones web y, de vez en cuando, el rescate de alguno que va lento. Cuéntame qué tienes en mente y para cuándo lo necesitas.',
       signature: '— Josué Martell',
       sendTo: 'Enviar a',
       ring: ['Listo', 'para', 'trabajar'],
-      stampCity: '[CIUDAD]',
+      stampCity: 'Querétaro',
     },
   },
 };
