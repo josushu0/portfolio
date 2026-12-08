@@ -131,7 +131,8 @@ const year = new Date().getFullYear();
     justify-content: space-between;
     padding: 10px;
     background: var(--accent);
-    background-image: repeating-linear-gradient(-45deg, rgba(13, 13, 13, 0.1) 0 8px, transparent 8px 16px);
+    /* Sunburst rays from behind the avatar, like a commemorative stamp. */
+    background-image: repeating-conic-gradient(from 0deg at 50% 40%, rgba(255, 250, 243, 0.38) 0 9deg, transparent 9deg 18deg);
     color: var(--on-accent);
     border: var(--line);
   }
