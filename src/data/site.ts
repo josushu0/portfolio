@@ -22,6 +22,8 @@ export interface Site {
   aboutChips: Localized[];
   /** About polaroid. Already cropped to 720×778. */
   photo: { src: ImageMetadata; alt: Localized };
+  /** Share preview image (Open Graph / X), served from public/. */
+  ogImage: { src: string; width: number; height: number; alt: Localized };
 }
 
 export const site: Site = {
@@ -55,6 +57,15 @@ export const site: Site = {
     alt: {
       en: 'Josué Martell smiling outdoors, with green mountains and clouds behind him',
       es: 'Josué Martell sonriendo al aire libre, con montañas verdes y nubes detrás',
+    },
+  },
+  ogImage: {
+    src: '/og.png',
+    width: 1200,
+    height: 630,
+    alt: {
+      en: 'Josué Martell, web developer: his cartoon avatar next to the words "Web Developer"',
+      es: 'Josué Martell, desarrollador web: su avatar en caricatura junto a las palabras "Web Developer"',
     },
   },
 };

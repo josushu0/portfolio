@@ -1,0 +1,81 @@
+---
+// 404 body, shared by /404.html (Spanish) and /en/404/ (English).
+// The giant "4 [avatar] 4" is decoration; the h1 carries the message.
+import StickerAvatar from './StickerAvatar.astro';
+import { localePath, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const home = localePath(lang, '/');
+---
+
+<section class="nf bg-grid" aria-labelledby="nf-title">
+  <div class="nf-inner">
+    <p class="nf-code" aria-hidden="true">
+      <span>4</span><span class="nf-avatar"><StickerAvatar /></span><span>4</span>
+    </p>
+    <div class="nf-text">
+      <span class="label">{t('404.label')}</span>
+      <h1 id="nf-title">{t('404.heading')}</h1>
+      <p>{t('404.text')}</p>
+      <div class="nf-actions">
+        <a href={home} class="btn nb-press nf-primary">{t('404.home')}</a>
+        <a href={`${home}#work`} class="btn nb-press">{t('404.work')}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Fill the window between the nav and the footer (~92px), so short pages don't leave a gap. */
+  .nf {
+    min-height: calc(100svh - var(--nav-h, 84px) - 92px);
+    display: flex;
+    align-items: center;
+    padding-block: clamp(56px, 8vw, 112px);
+  }
+  .nf > .nf-inner { flex: 1; }
+  .nf-inner {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding-inline: var(--gutter);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: clamp(32px, 6vw, 96px);
+  }
+
+  .nf-code {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    font-weight: 900;
+    font-stretch: 125%;
+    font-size: clamp(120px, 22vw, 300px);
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+    text-shadow: 8px 8px 0 var(--highlight);
+  }
+  .nf-avatar {
+    display: block;
+    width: 0.86em;
+    height: 0.86em;
+    margin: 0 0.04em;
+    transform: rotate(-8deg);
+  }
+
+  .nf-text { flex: 1 1 360px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+  h1 {
+    margin: 0;
+    font-weight: 900;
+    font-stretch: 112%;
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+  .nf-text p { margin: 0; max-width: 520px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; }
+  .nf-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+  .nf-primary { background: var(--highlight); color: var(--on-highlight); }
+</style>

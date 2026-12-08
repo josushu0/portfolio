@@ -1,0 +1,12 @@
+---
+// English 404. Reached from /404.html when the missing URL starts with /en/.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NotFound from '../../components/NotFound.astro';
+import { useTranslations } from '../../i18n/ui';
+
+const t = useTranslations('en');
+---
+
+<BaseLayout title={t('404.title')} noindex altPath="/">
+  <NotFound lang="en" />
+</BaseLayout>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://josuemartell.dev/sitemap-index.xml

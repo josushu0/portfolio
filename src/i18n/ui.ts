@@ -39,6 +39,12 @@ export const ui = {
     'cs.heroPlaceholder': '[HERO SCREENSHOT · 16:9]',
     'cs.next': 'Next project →',
     'cs.more': 'More work →',
+    '404.title': 'Page not found',
+    '404.label': '// error 404',
+    '404.heading': 'This page got lost.',
+    '404.text': "The link may be broken, or the page moved. Let's get you back on track.",
+    '404.home': '← Back home',
+    '404.work': 'See the work',
   },
   es: {
     'nav.label': 'Principal',
@@ -73,6 +79,12 @@ export const ui = {
     'cs.heroPlaceholder': '[CAPTURA PRINCIPAL · 16:9]',
     'cs.next': 'Siguiente proyecto →',
     'cs.more': 'Más proyectos →',
+    '404.title': 'Página no encontrada',
+    '404.label': '// error 404',
+    '404.heading': 'Esta página se perdió.',
+    '404.text': 'Puede que el enlace esté roto o que la página se haya movido. Te ayudo a volver.',
+    '404.home': '← Volver al inicio',
+    '404.work': 'Ver proyectos',
   },
 } as const satisfies Record<Lang, Record<string, string>>;
 

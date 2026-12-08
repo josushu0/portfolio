@@ -1,0 +1,18 @@
+---
+// GitHub Pages serves this file for every missing URL, English ones included.
+// Missing /en/... URLs hop to the English 404 before anything paints.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NotFound from '../components/NotFound.astro';
+import { useTranslations } from '../i18n/ui';
+
+const t = useTranslations('es');
+---
+
+<BaseLayout title={t('404.title')} noindex altPath="/">
+  <Fragment slot="head">
+    <script is:inline>
+      if (/^\/en(\/|$)/.test(location.pathname) && !/^\/en\/404\/?$/.test(location.pathname)) location.replace('/en/404/');
+    </script>
+  </Fragment>
+  <NotFound lang="es" />
+</BaseLayout>

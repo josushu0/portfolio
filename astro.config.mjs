@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 
 import mdx from '@astrojs/mdx';
+import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
@@ -19,5 +20,12 @@ export default defineConfig({
     shikiConfig: { theme: 'css-variables', wrap: true },
   },
 
-  integrations: [mdx()],
+  integrations: [
+    mdx(),
+    sitemap({
+      // Each page lists its other-language version (xhtml:link), matching the hreflang tags in <head>.
+      i18n: { defaultLocale: 'es', locales: { es: 'es', en: 'en' } },
+      filter: (page) => !/\/404\/?$/.test(new URL(page).pathname),
+    }),
+  ],
 });
