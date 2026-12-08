@@ -1,6 +1,6 @@
 # One entry per role. Order doesn't matter: the site sorts by `start`, newest first.
-# Text that differs by language has `en` and `es`. [Bracketed] text is a placeholder.
-# Spanish role titles are drafts pending review.
+# Text that differs by language has `en` and `es`; dates, stack and the rest are shared.
+# Dates are years ("YYYY").
 
 - id: ciudad-maderas-senior
   company: Ciudad Maderas
@@ -10,20 +10,21 @@
   start: "2025"
   end: "2026"
   location: Querétaro, Qro
+  workMode: onsite
   employment: full-time
   summary:
-    en: "[One sentence on the team, the product and what you were hired to do.]"
-    es: "[Una frase sobre el equipo, el producto y para qué te contrataron.]"
+    en: Promoted to lead five of the ten developers behind the real estate company's internal sales platform, scoping projects with other departments and owning delivery estimates.
+    es: Ascendido para liderar a cinco de los diez desarrolladores del sistema interno de ventas de la inmobiliaria, definiendo proyectos con otras áreas y estimando tiempos de entrega.
   wins:
     en:
-      - "[What you owned or shipped, with a result.]"
-      - "[A second win: performance, accessibility, a launch.]"
-      - "[How you helped the team: reviews, mentoring, tooling.]"
+      - Turned hours-long manual deploys, scheduled over weekends, into automated releases by containerizing the apps with Docker and automating test and production deploys. My last major release took about an hour, all of it feature checks, with no deploy or environment errors.
+      - Set up CI checks with GitHub Actions for code formatting and structure, plus commit conventions, so every change was consistent and easy to trace.
+      - Reviewed my team's code, mentored four new hires and the team's juniors, and coordinated work with other IT teams.
     es:
-      - "[Qué fue tuyo o qué lanzaste, con un resultado.]"
-      - "[Un segundo logro: rendimiento, accesibilidad, un lanzamiento.]"
-      - "[Cómo ayudaste al equipo: revisiones, mentoría, herramientas.]"
-  stack: ["[Tech]", "[Tech]", "[Tech]"]
+      - Convertí los despliegues manuales de varias horas, programados en fin de semana, en despliegues automáticos, migrando las aplicaciones a Docker y automatizando los despliegues a pruebas y producción. El último gran despliegue tomó cerca de una hora, toda dedicada a verificar la funcionalidad, sin errores de despliegue ni de entorno.
+      - Implementé validaciones en CI con GitHub Actions para el formato y la estructura del código, y convenciones de commits, para que cada cambio fuera consistente y fácil de rastrear.
+      - Revisé el código de mi equipo, di mentoría a cuatro nuevos ingresos y a los júniors del equipo, y coordiné el trabajo con otros equipos de TI.
+  stack: [PHP, CodeIgniter, jQuery, JavaScript, SQL Server, Docker, GitHub Actions]
 
 - id: ciudad-maderas-junior
   company: Ciudad Maderas
@@ -33,37 +34,42 @@
   start: "2024"
   end: "2025"
   location: Querétaro, Qro
+  workMode: onsite
   employment: full-time
   summary:
-    en: "[One sentence on the team, the product and what you were hired to do.]"
-    es: "[Una frase sobre el equipo, el producto y para qué te contrataron.]"
+    en: Joined a 10-person team within the IT department, building the in-house system that runs sales, inventory and contracts for the company's land and homes.
+    es: Me integré a un equipo de 10 personas dentro del área de TI, desarrollando el sistema interno que gestiona ventas, inventario y contratación de los terrenos y casas de la empresa.
   wins:
     en:
-      - "[What you owned or shipped, with a result.]"
-      - "[A second win: performance, accessibility, a launch.]"
+      - Cut contracting time for land sales from about 45 days to 20 by digitizing the process and replacing paper and in-office signatures with online signing.
+      - Was asked to roll the same digital flow out to home and memorial park plot sales after its success with land.
+      - Automated contract generation so the legal team no longer drafted contracts by hand, and removed steps that were no longer needed, like delivery receipts.
     es:
-      - "[Qué fue tuyo o qué lanzaste, con un resultado.]"
-      - "[Un segundo logro: rendimiento, accesibilidad, un lanzamiento.]"
-  stack: ["[Tech]", "[Tech]", "[Tech]"]
+      - Reduje el tiempo de contratación en la venta de terrenos de unos 45 a 20 días digitalizando el proceso y sustituyendo las firmas en papel y en oficina por firma en línea.
+      - Tras su éxito en terrenos, me encargaron replicar el esquema digital en la venta de casas y de lotes en parque funerario.
+      - Automaticé la generación de contratos para que el área Jurídica ya no los redactara a mano, y eliminé pasos innecesarios como los acuses de recibido.
+  stack: [PHP, CodeIgniter, jQuery, JavaScript, SQL Server]
 
 - id: neoaddition
   company: Neoaddition
   role:
-    en: Web Developer
-    es: Desarrollador Web
+    en: Junior Consultant
+    es: Consultor Júnior
   start: "2023"
   end: "2024"
   location: Querétaro, Qro
   workMode: hybrid
   employment: full-time
   summary:
-    en: "[One sentence on the team, the product and what you were hired to do.]"
-    es: "[Una frase sobre el equipo, el producto y para qué te contrataron.]"
+    en: Hired for development work at a consultancy that implements and maintains ServiceNow for companies, first building an in-house product, then moving to a client account.
+    es: Contratado para labores de desarrollo en una consultora que implementa y da mantenimiento a ServiceNow para empresas. Primero construí un producto propio y después pasé a atender a un cliente.
   wins:
     en:
-      - "[What you owned or shipped, with a result.]"
-      - "[A second win: performance, accessibility, a launch.]"
+      - "Built a lightweight ITSM platform designed for smaller clients: incidents, requests, problems, a knowledge base and a WhatsApp chatbot (Twilio) for checking ticket status and articles."
+      - Served as lead ServiceNow administrator for a client, running sessions to define new processes and then building them on the platform.
+      - Earned the ServiceNow Certified System Administrator (CSA) certification, learning the ITSM and service desk practices behind the consultancy's work.
     es:
-      - "[Qué fue tuyo o qué lanzaste, con un resultado.]"
-      - "[Un segundo logro: rendimiento, accesibilidad, un lanzamiento.]"
-  stack: ["[Tech]", "[Tech]", "[Tech]"]
+      - "Construí una plataforma de ITSM ligera pensada para clientes más pequeños: incidencias, solicitudes, problemas, base de conocimiento y un chatbot de WhatsApp (Twilio) para consultar el estatus de tickets y artículos."
+      - Fui el administrador principal de ServiceNow para un cliente, dirigiendo sesiones para definir nuevos procesos y desarrollándolos después en la plataforma.
+      - Obtuve la certificación ServiceNow Certified System Administrator (CSA), aprendiendo las prácticas de ITSM y mesa de servicio en las que se basa el negocio.
+  stack: [ServiceNow, React, Express, Tailwind, MongoDB, Twilio]
