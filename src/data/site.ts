@@ -47,8 +47,8 @@ export const site: Site = {
   },
   aboutChips: [
     { en: 'Based in Querétaro, Qro', es: 'Vivo en Querétaro, Qro' },
-    { en: '4 years building for the web', es: '4 años desarrollando para la web' },
-    { en: 'Off hours: MTB', es: 'En mis ratos libres: bici de montaña' },
+    { en: '3 years building for the web', es: '3 años desarrollando para la web' },
+    { en: 'Conversational and technical English', es: 'Inglés conversacional y técnico' },
   ],
   photo: {
     src: aboutPhoto,

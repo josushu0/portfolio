@@ -38,9 +38,11 @@ const CHIPS = [
 
     <div class="about-text">
       <SectionHead id="about-title" label={copy.label} title={copy.title} size="clamp(48px, 5.8vw, 84px)" />
-      <p class="bio">
-        {copy.bio.map((part) => (part.mark ? <mark class={`mark-${part.mark}`}>{part.text}</mark> : part.text))}
-      </p>
+      <div class="bio">
+        {copy.bio.map((paragraph) => (
+          <p>{paragraph.map((part) => (part.mark ? <mark class={`mark-${part.mark}`}>{part.text}</mark> : part.text))}</p>
+        ))}
+      </div>
       <ul class="chips">
         {site.aboutChips.map((chip, i) => {
           const look = CHIPS[i % CHIPS.length]!;
@@ -126,7 +128,8 @@ const CHIPS = [
 
   .about-text { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
   .about-text :global(.section-head) { gap: 28px; }
-  .bio { margin: 0; max-width: 640px; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.55; }
+  .bio { max-width: 640px; display: flex; flex-direction: column; gap: 16px; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.55; }
+  .bio p { margin: 0; }
   mark { padding: 0 4px; border-bottom: var(--line); }
   .mark-highlight { background: var(--highlight); color: var(--on-highlight); }
   .mark-accent3 { background: var(--accent3); color: var(--on-accent3); }

@@ -15,7 +15,8 @@ export interface HomeCopy {
     cta: string;
   };
   work: { label: string; title: string; intro: string; note: { label: string; title: string[]; text: string } };
-  about: { label: string; title: string[]; bio: BioPart[]; tag: string; caption: string };
+  /** bio: one array of parts per paragraph; `mark` highlights a phrase. */
+  about: { label: string; title: string[]; bio: BioPart[][]; tag: string; caption: string };
   experience: { label: string; title: string; resume: string; tabsLabel: string };
   contact: {
     label: string;
@@ -53,14 +54,26 @@ export const homeCopy: Record<Lang, HomeCopy> = {
       label: '// 03 · about',
       title: ["Hello, I'm", 'Josué Martell.'],
       bio: [
-        { text: "I'm a web developer. I like building things that " },
-        { text: 'load fast', mark: 'highlight' },
-        { text: ', ' },
-        { text: 'work for everyone', mark: 'accent3' },
-        { text: ' and have a bit of personality.' },
+        [
+          {
+            text: "As a kid I wanted to know how the video games and websites I used actually worked. That curiosity led me to a degree in Computer Systems Engineering, and today I'm a full-stack developer.",
+          },
+        ],
+        [
+          { text: 'What I enjoy most is ' },
+          { text: 'solving real problems for users', mark: 'highlight' },
+          { text: " with their experience in mind, sometimes with things they didn't know they needed, and " },
+          { text: 'turning manual processes into software', mark: 'accent3' },
+          { text: '. I work independently, put quality first, and care as much about clean code as about clear communication with the team.' },
+        ],
+        [
+          {
+            text: "Right now I'm learning DevOps and Go. When I'm not coding, I'm playing video games or out mountain biking.",
+          },
+        ],
       ],
       tag: "That's me ↖",
-      caption: 'Josué Martell · Cadereyta, 2025',
+      caption: 'Josué Martell · 2025',
     },
     experience: {
       label: '// 04 · experience',
@@ -103,14 +116,26 @@ export const homeCopy: Record<Lang, HomeCopy> = {
       label: '// 03 · sobre mí',
       title: ['Hola, soy', 'Josué Martell.'],
       bio: [
-        { text: 'Soy desarrollador web. Me gusta construir cosas que ' },
-        { text: 'carguen rápido', mark: 'highlight' },
-        { text: ', ' },
-        { text: 'funcionen para todos', mark: 'accent3' },
-        { text: ' y tengan un poco de personalidad.' },
+        [
+          {
+            text: 'De niño quería saber cómo funcionaban los videojuegos y las páginas que usaba. Esa curiosidad me llevó a estudiar Ingeniería en Sistemas Computacionales, y hoy soy desarrollador full stack.',
+          },
+        ],
+        [
+          { text: 'Lo que más disfruto es ' },
+          { text: 'resolver problemas de los usuarios', mark: 'highlight' },
+          { text: ' cuidando su experiencia, a veces con cosas que ni sabían que les hacían falta, y ' },
+          { text: 'convertir procesos manuales en sistemas', mark: 'accent3' },
+          { text: '. Trabajo con autonomía, pongo la calidad primero y cuido tanto el código como la comunicación con el equipo.' },
+        ],
+        [
+          {
+            text: 'Ahora estoy aprendiendo DevOps y Go. Cuando no estoy programando, estoy jugando videojuegos o trepando cerros en bici.',
+          },
+        ],
       ],
       tag: 'Ese soy yo ↖',
-      caption: 'Josué Martell · Cadereyta, 2025',
+      caption: 'Josué Martell · 2025',
     },
     experience: {
       label: '// 04 · experiencia',
