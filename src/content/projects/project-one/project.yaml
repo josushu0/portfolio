@@ -1,4 +1,7 @@
-# PLACEHOLDER project from the design. Replace every [bracketed] value.
+# PLACEHOLDER project from the design, kept as a template for new projects.
+# To add one: copy this folder, rename it (the folder name is the URL slug), replace every
+# [bracketed] value, set `draft: false`, and write en.mdx / es.mdx.
+draft: true # only visible in `pnpm dev`; the production build leaves it out
 # Text that differs by language has `en` and `es`; the rest is shared.
 title:
   en: "[Project one]"
@@ -10,7 +13,7 @@ year: 2026 # [Year]
 summary:
   en: "[One or two sentences: what this is, who it's for, and the single biggest thing you achieved with it.]"
   es: "[Una o dos frases: qué es, para quién es y el mayor logro que conseguiste con él.]"
-featured: false
+featured: true
 order: 1
 cardStyle: highlight
 pin: accent

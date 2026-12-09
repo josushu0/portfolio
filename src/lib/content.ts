@@ -105,9 +105,9 @@ function toProject(entry: CollectionEntry<'projects'>, index: number, lang: Lang
   };
 }
 
-/** All projects in board order (`order`, then newest year). */
+/** All projects in board order (`order`, then newest year). Drafts only show up in dev. */
 export async function getProjects(lang: Lang): Promise<Project[]> {
-  const entries = await getCollection('projects');
+  const entries = await getCollection('projects', ({ data }) => import.meta.env.DEV || !data.draft);
   return entries
     .sort((a, b) => a.data.order - b.data.order || b.data.year - a.data.year)
     .map((entry, i) => toProject(entry, i, lang));

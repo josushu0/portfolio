@@ -58,6 +58,7 @@ const projects = defineCollection({
         repoUrl: z.url().optional(),
         results: z.array(z.object({ value: z.string(), label: localized })).max(3).optional(),
         caseStudy: z.boolean().default(true), // false = card links straight to liveUrl / repoUrl
+        draft: z.boolean().default(false), // true = only in `pnpm dev`: no page, card or sitemap entry in the build
       })
       .superRefine((p, ctx) => {
         if (p.cardStyle === 'terminal' && !p.terminal)
