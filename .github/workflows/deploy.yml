@@ -1,0 +1,44 @@
+# Builds the site and deploys it to GitHub Pages (josuemartell.dev) on every push to `main`.
+# The custom domain is set in the repo's Settings > Pages, so there is no CNAME file.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Lets you rerun a deploy by hand from the Actions tab.
+  workflow_dispatch:
+
+# Clone the repo and create a Pages deployment.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a newer push waits instead of cancelling a deploy in progress.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Install, build and upload
+        uses: withastro/action@v6
+        with:
+          # Keep in step with "packageManager" and "engines" in package.json.
+          package-manager: pnpm@12.26.0
+          node-version: 24
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
