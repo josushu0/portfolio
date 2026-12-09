@@ -1,0 +1,115 @@
+---
+// Page shell: <head> (meta, hreflang, favicon, font preload, pre-paint theme script),
+// skip link, sticky nav, avatar sprite, footer. Every page uses this.
+import '../styles/global.css';
+import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import AvatarDefs from '../components/AvatarDefs.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+import { defaultLang, isLang, languages, localePath, otherLang, stripLocale, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  /** Page title; the site name is appended. Omit on the home page. */
+  title?: string;
+  description?: string;
+  /** Open Graph type: "website" for the home, "article" for case studies. */
+  ogType?: 'website' | 'article';
+  /** Keep the page out of search results (404 pages). Also drops canonical and hreflang links. */
+  noindex?: boolean;
+  /** Locale-less path the language switch points to. Defaults to this page's path. */
+  altPath?: string;
+}
+
+const { ogType = 'website', noindex = false } = Astro.props;
+const lang: Lang = isLang(Astro.currentLocale) ? Astro.currentLocale : defaultLang;
+const t = useTranslations(lang);
+const path = stripLocale(Astro.url.pathname);
+const switchPath = Astro.props.altPath ?? path;
+const fullTitle = Astro.props.title
+  ? `${Astro.props.title} · ${site.name}`
+  : `${site.name} · ${site.title[lang]}`;
+const description = Astro.props.description ?? site.description[lang];
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const alternates = (Object.keys(languages) as Lang[]).map((l) => ({
+  lang: l,
+  href: new URL(localePath(l, path), Astro.site).href,
+}));
+// Share preview (Open Graph / X). og:locale uses language_TERRITORY.
+const OG_LOCALE: Record<Lang, string> = { es: 'es_MX', en: 'en_US' };
+const ogImage = new URL(site.ogImage.src, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonical} />
+        {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+        {/* x-default is for visitors who read neither language: English serves them better than Spanish. */}
+        <link rel="alternate" hreflang="x-default" href={alternates.find((a) => a.lang === 'en')!.href} />
+      </>
+    )}
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    <meta property="og:locale:alternate" content={OG_LOCALE[otherLang(lang)]} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content={String(site.ogImage.width)} />
+    <meta property="og:image:height" content={String(site.ogImage.height)} />
+    <meta property="og:image:alt" content={site.ogImage.alt[lang]} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
+    <meta name="generator" content={Astro.generator} />
+    <slot name="head" />
+    <!-- Before first paint: mark JS as available, then pick the theme (saved choice, else the system setting). -->
+    <script is:inline>
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('jm-theme'); } catch (e) {}
+        var theme = saved === 'light' || saved === 'dark' ? saved
+          : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.dataset.js = '';
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="top" class="page">
+      <a href="#main" class="btn skip-link">{t('skip')}</a>
+      <AvatarDefs />
+      <Nav lang={lang} path={switchPath} />
+      <main id="main" tabindex="-1">
+        <slot />
+      </main>
+      <Footer lang={lang} />
+    </div>
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 100;
+    background: var(--highlight);
+    color: var(--on-highlight);
+    transform: translateY(-200%);
+  }
+  .skip-link:focus { transform: none; }
+  main:focus { outline: none; }
+</style>

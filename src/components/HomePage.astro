@@ -1,0 +1,20 @@
+---
+// The home page body, shared by / (Spanish) and /en/ (English).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from './Hero.astro';
+import PinBoard from './PinBoard.astro';
+import AboutPolaroid from './AboutPolaroid.astro';
+import ExperienceTabs from './ExperienceTabs.astro';
+import ContactPostcard from './ContactPostcard.astro';
+import { defaultLang, isLang } from '../i18n/ui';
+
+const lang = isLang(Astro.currentLocale) ? Astro.currentLocale : defaultLang;
+---
+
+<BaseLayout>
+  <Hero lang={lang} />
+  <PinBoard lang={lang} />
+  <AboutPolaroid lang={lang} />
+  <ExperienceTabs lang={lang} />
+  <ContactPostcard lang={lang} />
+</BaseLayout>

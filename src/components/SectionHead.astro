@@ -1,0 +1,24 @@
+---
+// "// 02 · work" label over a big uppercase h2. Sizes differ slightly per section in the design,
+// so each caller passes its own font-size clamp and width.
+interface Props {
+  id: string;
+  label: string;
+  title: string | string[];
+  size: string; // e.g. "clamp(48px, 6.4vw, 92px)"
+  stretch?: string; // font-stretch, default 108%
+}
+const { id, label, title, size, stretch = '108%' } = Astro.props;
+const lines = Array.isArray(title) ? title : [title];
+---
+
+<div class="section-head">
+  <span class="label">{label}</span>
+  <h2 id={id} class="headline" style={`font-size:${size};font-stretch:${stretch}`}>
+    {lines.map((line, i) => <>{i > 0 && <br />}{line}</>)}
+  </h2>
+</div>
+
+<style>
+  .section-head { display: flex; flex-direction: column; gap: 16px; }
+</style>

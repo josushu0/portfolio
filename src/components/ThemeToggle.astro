@@ -1,0 +1,63 @@
+---
+// Light/dark toggle. Shows the theme you'd switch TO (moon "Dark" in light mode, sun "Light" in dark mode).
+// Both states are rendered; CSS picks one from <html data-theme>, so the label is right before any JS runs.
+// Accessible name = "Switch to dark mode" etc. (visible word included, satisfies label-in-name).
+// The pre-paint theme script lives in BaseLayout; this script only handles clicks and system changes.
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+const mode = t('theme.mode');
+---
+
+<button type="button" class="btn nb-press theme-toggle" data-theme-toggle>
+  <span class="when-light">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>
+    <span class="text"><span class="sr-only">{t('theme.switchTo')} </span>{t('theme.toDark')}{mode && <span class="sr-only"> {mode}</span>}</span>
+  </span>
+  <span class="when-dark">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"></path></svg>
+    <span class="text"><span class="sr-only">{t('theme.switchTo')} </span>{t('theme.toLight')}{mode && <span class="sr-only"> {mode}</span>}</span>
+  </span>
+</button>
+
+<style>
+  .theme-toggle { padding: 0 14px; }
+  .when-light, .when-dark { display: inline-flex; align-items: center; gap: 8px; }
+  :global([data-theme='dark']) .when-light,
+  :global([data-theme='light']) .when-dark { display: none; }
+  /* Spanish labels are longer: on the smallest phones the toggle goes icon-only (name stays for screen readers). */
+  @media (max-width: 400px) {
+    :global(:lang(es)) .theme-toggle .text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
+  /* Without JS the toggle can't work, so don't show it. */
+  :global(html:not([data-js])) .theme-toggle { display: none; }
+</style>
+
+<script>
+  const KEY = 'jm-theme';
+  const media = matchMedia('(prefers-color-scheme: dark)');
+  const root = document.documentElement;
+
+  const saved = (): string | null => {
+    try { return localStorage.getItem(KEY); } catch { return null; }
+  };
+
+  document.addEventListener('click', (event) => {
+    const button = (event.target as Element | null)?.closest('[data-theme-toggle]');
+    if (!button) return;
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem(KEY, next); } catch { /* private mode: still switches for this page */ }
+  });
+
+  // Until the visitor picks a theme, keep following the system setting live.
+  media.addEventListener('change', (event) => {
+    if (saved() !== 'light' && saved() !== 'dark') root.dataset.theme = event.matches ? 'dark' : 'light';
+  });
+
+  // Keep other open tabs in sync.
+  addEventListener('storage', (event) => {
+    if (event.key === KEY && (event.newValue === 'light' || event.newValue === 'dark')) root.dataset.theme = event.newValue;
+  });
+</script>

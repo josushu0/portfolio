@@ -1,0 +1,145 @@
+---
+// 03 · About: taped polaroid with the photo, "That's me" tag, bio and chips.
+import { Image } from 'astro:assets';
+import SectionHead from './SectionHead.astro';
+import { site } from '../data/site';
+import { homeCopy } from '../i18n/home';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const copy = homeCopy[lang].about;
+
+// Chip looks, in order, from the design.
+const CHIPS = [
+  { bg: 'surface', fg: 'ink', tilt: -2 },
+  { bg: 'highlight', fg: 'on-highlight', tilt: 1.5 },
+  { bg: 'accent', fg: 'on-accent', tilt: -1 },
+];
+---
+
+<section id="about" class="about" aria-labelledby="about-title">
+  <div class="about-inner">
+    <figure class="polaroid-wrap">
+      <div class="polaroid">
+        <span class="tape" aria-hidden="true"></span>
+        <div class="photo">
+          <Image
+            src={site.photo.src}
+            alt={site.photo.alt[lang]}
+            widths={[360, 480, 720]}
+            sizes="(max-width: 520px) 90vw, 440px"
+          />
+        </div>
+        <figcaption class="caption mono">{copy.caption}</figcaption>
+      </div>
+      <span class="tag" aria-hidden="true">{copy.tag}</span>
+    </figure>
+
+    <div class="about-text">
+      <SectionHead id="about-title" label={copy.label} title={copy.title} size="clamp(48px, 5.8vw, 84px)" />
+      <div class="bio">
+        {copy.bio.map((paragraph) => (
+          <p>{paragraph.map((part) => (part.mark ? <mark class={`mark-${part.mark}`}>{part.text}</mark> : part.text))}</p>
+        ))}
+      </div>
+      <ul class="chips">
+        {site.aboutChips.map((chip, i) => {
+          const look = CHIPS[i % CHIPS.length]!;
+          return (
+            <li style={`background:var(--${look.bg});color:var(--${look.fg});transform:rotate(${look.tilt}deg)`}>
+              {chip[lang]}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    background: var(--surface);
+    border-top: var(--line);
+    border-bottom: var(--line);
+    padding-block: clamp(80px, 9vw, 120px);
+  }
+  .about-inner {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding-inline: clamp(16px, 3vw, 40px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: clamp(64px, 7vw, 96px);
+  }
+
+  .polaroid-wrap {
+    flex: 0 1 480px;
+    min-width: 0;
+    position: relative;
+    margin: 0;
+    padding: 24px 12px 0 12px;
+  }
+  .polaroid {
+    background: var(--surface);
+    border: var(--line);
+    box-shadow: var(--sh-12);
+    padding: 22px 22px 0;
+    transform: rotate(-3deg);
+  }
+  .tape {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    width: 130px;
+    height: 32px;
+    margin-left: -65px;
+    background: color-mix(in srgb, var(--highlight) 85%, transparent);
+    border: 2px solid var(--ink);
+    transform: rotate(4deg);
+  }
+  .photo {
+    aspect-ratio: 1 / 1.08;
+    background: var(--accent);
+    border: var(--line);
+    overflow: hidden;
+  }
+  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .caption { padding: 20px 4px 26px; font-size: 15px; font-weight: 700; }
+  /* Keep the caption on one line on phones, so the "That's me" tag (positioned from the bottom) clears it. */
+  @media (max-width: 480px) {
+    .caption { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  }
+  .tag {
+    position: absolute;
+    right: -8px;
+    bottom: 60px;
+    padding: 12px 18px;
+    background: var(--primary);
+    color: var(--on-primary);
+    border: var(--line);
+    box-shadow: var(--sh-5);
+    font-weight: 900;
+    font-size: 17px;
+    text-transform: uppercase;
+    transform: rotate(6deg);
+  }
+
+  .about-text { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+  .about-text :global(.section-head) { gap: 28px; }
+  .bio { max-width: 640px; display: flex; flex-direction: column; gap: 16px; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.55; }
+  .bio p { margin: 0; }
+  mark { padding: 0 4px; border-bottom: var(--line); }
+  .mark-highlight { background: var(--highlight); color: var(--on-highlight); }
+  .mark-accent3 { background: var(--accent3); color: var(--on-accent3); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 16px; margin: 4px 0 0; padding: 0; list-style: none; }
+  .chips li {
+    padding: 12px 16px;
+    border: var(--line);
+    box-shadow: var(--sh-4);
+    font-weight: 800;
+    font-size: 16px;
+  }
+</style>

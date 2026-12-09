@@ -1,107 +1,150 @@
 ---
+// 01 · Giant wordmark + hello card + availability bar.
+import { site } from '../data/site';
+import { homeCopy } from '../i18n/home';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const copy = homeCopy[lang].hero;
+const [first, second] = copy.wordmark;
+const wordLang = copy.wordmarkLang === lang ? undefined : copy.wordmarkLang;
 ---
 
-<section>
-	<div class="titles">
-		<h2>Hi there, I'm Josué</h2>
-		<h1>I'm a <span class="text-gradient">Full Stack</span> Developer</h1>
-	</div>
-	<div class="container">
-		<svg
-			xmlns="http://www.w3.org/2000/svg"
-			fill="none"
-			viewBox="0 0 24 24"
-			stroke-width="1.5"
-			stroke="currentColor"
-			class="arrow">
-			<path
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				d="M19.5 5.25l-7.5 7.5-7.5-7.5m15 6l-7.5 7.5-7.5-7.5"></path>
-		</svg>
-	</div>
-</section>
+<header class="hero bg-grid">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="hero-row">
+        <h1 class="word-1">
+          <span aria-hidden="true" lang={wordLang}>{first}</span>
+          <span class="sr-only">{copy.heading}</span>
+        </h1>
+        <div class="hello">
+          <span class="label" style="font-size:13px">{copy.hello}</span>
+          <p>{site.intro[lang]}</p>
+        </div>
+      </div>
+      <div class="word-2" aria-hidden="true" lang={wordLang}>
+        <span class="word-2-box">{second}</span><span class="dot">.</span>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <span class="status mono"><span class="status-dot" aria-hidden="true"></span>{site.availability[lang]}</span>
+      <span class="cta-wrap">
+        <a href="#work" class="cta">{copy.cta}</a>
+      </span>
+    </div>
+  </div>
+</header>
 
 <style>
-	section {
-		min-height: 100vh;
-		width: 100vw;
-		display: grid;
-		place-content: center;
-		text-align: center;
-		position: relative;
-		background-image: url('/topography-light.svg');
-		box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.06),
-			0 8px 10px -6px rgb(0 0 0 / 0.01);
-	}
+  .hero-inner {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: clamp(56px, 7vw, 104px) var(--gutter) clamp(80px, 9vw, 128px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(64px, 9vw, 128px);
+  }
+  .hero-top { display: flex; flex-direction: column; gap: clamp(20px, 2.6vw, 36px); }
+  .hero-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px clamp(40px, 5vw, 72px);
+  }
+  .word-1, .word-2 {
+    margin: 0;
+    font-weight: 900;
+    font-stretch: 112%;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+  }
+  .word-1 { font-size: clamp(72px, 12vw, 172px); line-height: 0.85; }
+  .word-2 {
+    font-size: clamp(44px, 11.6vw, 168px);
+    line-height: 0.86;
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 1.6vw, 24px);
+  }
+  .word-2-box {
+    background: var(--highlight);
+    color: var(--on-highlight);
+    border: 5px solid var(--ink);
+    box-shadow: var(--sh-12);
+    padding: 0 clamp(14px, 2vw, 32px) 12px;
+    line-height: 0.95;
+  }
+  .dot { color: var(--accent); }
+  /* The design's 44px minimum overflows phones by ~20px; scale with the viewport below 480px. */
+  @media (max-width: 480px) {
+    .word-2 { font-size: 10vw; }
+  }
 
-	h2 {
-		margin-block-end: 1rem;
-	}
+  .hello {
+    flex: 0 1 480px;
+    min-width: 0;
+    margin-bottom: 12px;
+    padding: clamp(24px, 2.6vw, 34px) clamp(24px, 2.8vw, 38px);
+    background: var(--surface);
+    border: var(--line);
+    box-shadow: var(--sh-8);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .hello p { margin: 0; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; }
 
-	.text-gradient {
-		background-image: var(--brand-gradient);
-		-webkit-background-clip: text;
-		-webkit-text-fill-color: transparent;
-		background-size: 100% 200%;
-		background-position-y: 100%;
-		border-radius: 0.4rem;
-	}
-
-	.container {
-		width: 100vw;
-		display: flex;
-		justify-content: center;
-		position: absolute;
-		bottom: 5%;
-	}
-
-	.arrow {
-		width: 50px;
-	}
-
-	@keyframes bounce {
-		0%,
-		100% {
-			transform: translateY(-25%);
-			animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
-		}
-		50% {
-			transform: translateY(0);
-			animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
-		}
-	}
-
-	@keyframes pulse {
-		0%,
-		100% {
-			background-position-y: 0%;
-		}
-		50% {
-			background-position-y: 80%;
-		}
-	}
-
-	@media (prefers-color-scheme: dark) {
-		section {
-			background-image: url('/topography-dark.svg');
-			box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
-		}
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		.text-gradient {
-			animation: pulse 4s ease-in-out infinite;
-		}
-
-		.arrow {
-			animation: bounce 1s infinite;
-		}
-	}
-
-	@media (max-width: 1280px) {
-		.titles {
-			padding-inline: 2rem;
-		}
-	}
+  .status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    border: var(--line);
+    background: var(--surface);
+    box-shadow: var(--sh-6);
+  }
+  .status {
+    flex: 999 1 320px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 76px;
+    padding: 16px clamp(20px, 2.6vw, 32px);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .status-dot {
+    flex: 0 0 auto;
+    width: 12px;
+    height: 12px;
+    background: var(--status);
+    border: 2px solid var(--ink);
+  }
+  .cta-wrap { flex: 1 1 auto; display: flex; flex-wrap: wrap; }
+  .cta {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 76px;
+    padding: 0 40px;
+    background: var(--highlight);
+    color: var(--on-highlight);
+    border-left: var(--line);
+    font-weight: 800;
+    font-size: 17px;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .cta:hover { background: var(--solid); color: var(--solid-fg); }
+  .cta:focus-visible { outline-offset: -6px; }
+  /* Once the CTA wraps under the status text (container < ~620px), it spans the row. */
+  @media (max-width: 700px) {
+    .cta-wrap { flex-basis: 100%; }
+    .cta { border-left: 0; border-top: var(--line); }
+  }
 </style>
